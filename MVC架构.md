@@ -13,6 +13,7 @@
 
 ## MVC举例
 jsp+Servlet+Javabean
+
 Struts2
 
 ## MVC的优点：

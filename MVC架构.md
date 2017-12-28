@@ -12,8 +12,8 @@
 封装的是外界作用于模型的操作。位于视图和模型中间，负责接受用户的输入，将输入进行解析并反馈给模型，通常一个视图具有一个控制器。   
 
 ## MVC举例
-    jsp+Servlet+Javabean
-    Struts2
+jsp+Servlet+Javabean
+Struts2
 
 ## MVC的优点：
 

@@ -212,3 +212,57 @@ struts.configuration.files=struts-default.xml,struts-plugin.xml,struts.xml
               </interceptor-stack>
 
         </interceptors>
+
+## FilterDispatcher
+ 
+  详见FilterDispatcher处理流程
+ 
+## Action
+
+1. Action可以是任意的POJO类  
+不一定继承某个类型的Action父类,不需要直接依赖于容器,易于测试,目的是能让Action和框架完全解耦.
+
+1. 任何声明为public String MethodName()的方法都可以作为Action的处理方法被调用.
+
+1. 继承ActionSupport类,理论上struts2.0的Action无须实现任何接口或继承任何类型,但为了方便实现Action,大多数情况下都会继承com.opensymphony.xwork2.ActionSupport类,并重载此类的execute()方法.
+
+1. Action类中需要提供属性的getter/setter方法,便于请求发生时,将请求参数自动注入该Action中.
+
+1. 在Action中访问上下文变量   如果要取得Servlet API中的一些对象,如request,response,session等,在struts2.0中有两种方式获得这些对象:
+
+- 非IoC(控制反转Inversion of Control)
+
+       使用com.opensymphony.xwork2.ActionContext类,可以通过它的getContext()获取当前Action的上下文对象;
+       HttpServletSession session=ActionContext.getContext().getSession();
+       使用org.apache.struts2.ServletActionContext辅助类快速获取这几个对象:
+       HttpServletRequest request=ServletActionContext.getRequeset();
+       HttpServletSession session=ServletActionContext.getSession();
+
+- IoC(控制反转)
+
+        首先需要告诉IoC容器(Container)想取得某个对象的意愿,通过实现相应的接口做到这点.包括SessionAware、ServletRequestAware、
+        ServletResponseAware,这样就可以在该类中定义对应的变量了如下所示:
+
+        public IoCAction extends ActoinSupport Implements SessionAware,ServletRequestAware,ServletResponseAware{
+
+            private String message;
+
+            private Map att;
+
+            private HttpServletRequest request;
+
+            private HttpServletResponse response;
+
+               getter/setter....
+ 
+            public String execute() {
+
+               att.put("msg","Hello World from Session!");
+
+               HttpSession session=request.getSession();
+
+              ......
+
+            }
+
+        }

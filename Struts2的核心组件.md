@@ -1,4 +1,3 @@
-# Struts2的核心组件
  * 全局配置文件struts.properties
  * 映射文件struts.xml
  * 过滤器FilterDispatcher

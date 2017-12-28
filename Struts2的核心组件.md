@@ -5,7 +5,7 @@
  * 值栈ValueStack
 
 ## struts.properties
-  truts2的核心JAR包的org.apache.struts2目录下提供了默认的属性配置文件default.properties,如果要自定义属性的话,只需要在web-inf\classes目录下添加struts.properties来覆盖系统的默认文件属性.
+  struts2的核心JAR包的org.apache.struts2目录下提供了默认的属性配置文件default.properties,如果要自定义属性的话,只需要在web-inf\classes目录下添加struts.properties来覆盖系统的默认文件属性.
 
 该文件的一些常用的属性如下:
 

@@ -7,17 +7,23 @@
 ## struts.properties
   struts2的核心JAR包的org.apache.struts2目录下提供了默认的属性配置文件default.properties,如果要自定义属性的话,只需要在web-inf\classes目录下添加struts.properties来覆盖系统的默认文件属性.
 
-该文件的一些常用的属性如下:
+      该文件的一些常用的属性如下:
 
-- 设置默认的国际化地区信息和国际化信息内码
-#struts.locale=en_US
-struts.i18n.encoding=UTF-8
+         ### 设置默认的国际化地区信息和国际化信息内码
+         struts.locale=en_US
+         struts.i18n.encoding=UTF-8
 
-- 指定URL扩展名,可以指定多个扩展名,用逗号分隔,如action,do
-struts.action.extension=action
+         ### 指定URL扩展名,可以指定多个扩展名,用逗号分隔,如action,do(action请求的扩展名)
+         struts.action.extension=action
 
-- Struts自动加载的配置文件列表
-struts.configuration.files=struts-default.xml,struts-plugin.xml,struts.xml
+         ### Struts自动加载的配置文件列表
+         struts.configuration.files=struts-default.xml,struts-plugin.xml,struts.xml
+ 
+         ### 设置不使用开发模式
+         struts.devMode=false
+ 
+         ### 设置不开启动态方法调用
+         struts.enable.DynamicMethodOnvocation=false
 
 ## struts.xml
  Struts框架的核心配置文件,该文件主要负责管理struts2框架的业务控制器Action,默认情况下,struts2将自动加载放在web-inf\classes路径下的struts.xml.

@@ -35,86 +35,115 @@ struts.configuration.files=struts-default.xml,struts-plugin.xml,struts.xml
 
 4. `<package>`:包定义元素,定义一组<action>和拦截器元素
 
-      name属性：表示包的名字
+          1.name：必填属性，指定包的名字，此名字是该包被其他包引用的key
 
-      extends="struts-default"：表示继承自struts-default.xml(位于struts2的核心包的根目录)中所定义的包的名字,struts-default.xml中默认定义了struts-default的包名,继承包就相当于在该包内可以使用被继承包中的拦截器.(struts-default.xml中定义了一系列的result和拦截器及核心bean,如果不继承的话,我们将无法使用`<result>`等元素,且从请求参数到Action类属性的封装也要由自己开发实现)
+          2.namespace：可选属性，定义该包的命名空间
 
-        <package name="main" extends="struts-default">
+          3.extends：可选属性，指定该包继承自其他包。继承其他包，可以继承其他包中的Action定义、拦截器定义等。
+                   extends="struts-default"：表示继承自struts-default.xml(位于struts2的核心包的根目录)中所定义的包的名字,
+                   struts-default.xml中默认定义了struts-default的包名,继承包就相当于在该包内可以使用被继承包中的拦截器.
+                   (struts-default.xml中定义了一系列的result和拦截器及核心bean,如果不继承的话,我们将无法使用<result>等元素,
+                   且从请求参数到Action类属性的封装也要由自己开发实现)
 
-            <action name="index">
+          4.abstract：可选属性，指定该包是否是一个抽象包，抽象包中不能包含Action定义。
 
-                <result>login.jsp</result>
+               namespace属性与action标签的name属性共同决定了访问路径
 
-            </action>
+                   namespace有如下三种配置
+                      
+                         默认命名空间：namespace=""
 
-        </pcakage>
+                         跟名称空间：namespace="/"
+
+                         带名称的名称空间：namespace=“/demo”
+
+          <package name="main" extends="struts-default">
+
+                  <action name="index">
+
+                       <result>login.jsp</result>
+
+                  </action>
+
+          </pcakage>
 
 5. `<action>`:Action映射配置元素,Action Mappings是框架中的基本工作单元,框架通过对请求路径进行映射来决定由哪个Action来处理请求.Action Mappings能指定一系列的Result,异常处理和拦截器.该元素的name属性是必须的.
+         
+          name：必填属性，标识Action，指定了Action所处理的请求URL
 
-    按照作用不同,可以配置5种类型的请求映射:
+          class：可选属性，指定Action对应的Action类
 
-- 只有name属性的直接转发请求的action:该action将不作任何处理直接将请求转发到result指定的资源.
+          method：可选属性，指定请求Action时调用的方法，默认是execute方法
 
-       <action name="index">
+          converter：可选属性，指定类型转换器的类
+        
+          按照作用不同,可以配置5种类型的请求映射:
 
-           <result>login.jsp</result>
+              (1).只有name属性的直接转发请求的action:该action将不作任何处理直接将请求转发到result指定的资源.
 
-       </action>
+                  <action name="index">
 
-- 指定处理的Action类:一个请求对应一个Action类,如果使用了struts2与spring的集成,class属性可以是spring配置文件中<bean>组件的名字.
+                       <result>login.jsp</result>
 
-        <action name="login" class="xxx.xxx.LoginAction">
+                   </action>
 
-             <result name="success">welcome.jsp</result>
+              (2).指定处理的Action类:一个请求对应一个Action类,如果使用了struts2与spring的集成,class属性可以是spring配置文件
+                  中<bean>组件的名字.
 
-             <result name="input">login.jsp</result>
+                   <action name="login" class="xxx.xxx.LoginAction">
 
-       </action>
+                         <result name="success">welcome.jsp</result>
 
-- 指定Action类的处理方法:一个Action类可以对应多个请求如果不显式使用method属性,默认使用execute()方法来处理请求
+                         <result name="input">login.jsp</result>
 
-        <action name="login" class="xxx.xxx.LoginAction" method="login">
+                   </action>
+
+              (3).指定Action类的处理方法:一个Action类可以对应多个请求如果不显式使用method属性,默认使用execute()方法来处理请求
+
+                   <action name="login" class="xxx.xxx.LoginAction" method="login">
       
-              <result name="success">welcome.jsp</result>
+                          <result name="success">welcome.jsp</result>
                
-              <result name="input">login.jsp</result>
+                          <result name="input">login.jsp</result>
 
-        </action>
+                   </action>
  
-        <action name="logout" class="xxx.xxx.LoginAction" method="logout">
+                   <action name="logout" class="xxx.xxx.LoginAction" method="logout">
 
-              <result name="success">welcome.jsp</result>
+                         <result name="success">welcome.jsp</result>
  
-              <result name="input">login.jsp</result>
+                         <result name="input">login.jsp</result>
 
-         </action>
+                   </action>
 
-- (动态方法调用)通过请求动态指定执行函数:上面的method属性存在一个问题,就是需要为每一个请求与处理方法之间配置一个<action>元素,会引起配置文件的内容膨胀.使用请求动态指定执行函数只需把struts.properties中的struts.enable.DynamicMethodInvocation设为true.
+              (4).(动态方法调用)通过请求动态指定执行函数:上面的method属性存在一个问题,就是需要为每一个请求与处理方法之间配置一个
+                  <action>元素,会引起配置文件的内容膨胀.使用请求动态指定执行函数只需把struts.properties中的
+                  struts.enable.DynamicMethodInvocation设为true.
 
-         <action name="login" class="xxx.xxx.LoginAction">
+                   <action name="login" class="xxx.xxx.LoginAction">
 
-              <result name="success">welcome.jsp</result>
+                       <result name="success">welcome.jsp</result>
 
-              <result name="input">login.jsp</result>
+                       <result name="input">login.jsp</result>
 
-         </action>
+                   </action>
 
-         表单元素的action不直接等于某个Action的名字,而是以"Action名!Action类的方法名.action".
+                  表单元素的action不直接等于某个Action的名字,而是以"Action名!Action类的方法名.action".
 
-         <form action="login!logout.action" method="post">
+                  <form action="login!logout.action" method="post">
 
-         </form>
+                  </form>
 
-- 通配符映射:当我们使用通配符定义Action的name属性时,相当于用一个元素action定义了多个逻辑Action.
+              (5).通配符映射:当我们使用通配符定义Action的name属性时,相当于用一个元素action定义了多个逻辑Action.
 
-         <action name="Login_*.action" class="xxx.xxx.LoginAction" method="{1}">
+                  <action name="Login_*.action" class="xxx.xxx.LoginAction" method="{1}">
 
-            ...
+                          ...
 
-         </action>
+                  </action>
 
-        上面定义了一系列请求url为Login_*.action模式的逻辑Action.同时method属性的值为表达式{1},表示它的值是name属性值中的第一个*的值.
-
+                 上面定义了一系列请求url为Login_*.action模式的逻辑Action.同时method属性的值为表达式{1},表示它的值是name属性值中
+                 的第一个*的值.
 
 6. `<result>`:结果配置元素.Action类处理完一个请求后会返回一个字符串,这个字符串将被用来选择一个`<result>`元素.通常一个ActionMapping会有多个`<result>`,代表各个可能不同的结果.ActionSupport中定义了几个标准的ResultToken,这也就是为什么继承了ActionSupport的Action类就可以直接在处理方法中直接使用'return SUCCESS'的原因.如下所示:
 

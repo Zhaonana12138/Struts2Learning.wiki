@@ -206,8 +206,34 @@
 
             上例result的值将是它所在Action的nextAction的属性值.
 
-Struts2中预定义的ResultType（在struts2-core.jar/struts-default.xml中可以找到）
-![image](https://github.com/Zhaonana12138/Struts2Learning/blob/master/Struts2%20ResultType.png)
+            Struts2中预定义的ResultType（在struts2-core.jar/struts-default.xml中可以找到）
+            
+            Type类型值                       作用说明  
+          
+               chain            用来处理Action链，被跳转的Action中仍能获取上个页面的值， 如request信息                             
+
+           dispatcher（默认值）  用来转向页面，通常处理 JSP ，是默认的结果类型
+
+             redirect           重定向到一个URL，被跳转的页面中丢失传递的信息
+
+           redirectAction       重定向到一个 Action，跳转的页面中丢失传递的信息
+
+             plainText          显示源文件内容，如文件源码
+
+            freemarker          用来整合FreeMarker模板结果类型
+
+            httpheader          用来处理特殊HTTP行为的结果类型
+
+             stream             向浏览器发送 InputSream 对象，通常用来处文件下载，还可用于返回 AJAX 数据。
+
+            velocity            用来整合Velocity模板结果类型
+
+              xslt              用来整合XML/XLST模板结果类型
+ 
+             plainText          显示原始文件内容，例如文件源代码
+
+             postback           使得当前请求参数以表单形式提交
+
 
 7. `<global-results>`:映射全局结果元素,框架首先寻找嵌套在`<action>`元素中的result,没有匹配项则在全局范围内寻找.
 

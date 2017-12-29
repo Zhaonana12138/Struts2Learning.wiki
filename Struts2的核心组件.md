@@ -41,17 +41,17 @@
 
 4. `<package>`:包定义元素,定义一组<action>和拦截器元素
 
-          1.name：必填属性，指定包的名字，此名字是该包被其他包引用的key
+          name：必填属性，指定包的名字，此名字是该包被其他包引用的key
 
-          2.namespace：可选属性，定义该包的命名空间
+          namespace：可选属性，定义该包的命名空间
 
-          3.extends：可选属性，指定该包继承自其他包。继承其他包，可以继承其他包中的Action定义、拦截器定义等。
+          extends：可选属性，指定该包继承自其他包。继承其他包，可以继承其他包中的Action定义、拦截器定义等。
                    extends="struts-default"：表示继承自struts-default.xml(位于struts2的核心包的根目录)中所定义的包的名字,
                    struts-default.xml中默认定义了struts-default的包名,继承包就相当于在该包内可以使用被继承包中的拦截器.
                    (struts-default.xml中定义了一系列的result和拦截器及核心bean,如果不继承的话,我们将无法使用<result>等元素,
                    且从请求参数到Action类属性的封装也要由自己开发实现)
 
-          4.abstract：可选属性，指定该包是否是一个抽象包，抽象包中不能包含Action定义。
+          abstract：可选属性，指定该包是否是一个抽象包，抽象包中不能包含Action定义。
 
                namespace属性与action标签的name属性共同决定了访问路径
 
@@ -151,57 +151,63 @@
                  上面定义了一系列请求url为Login_*.action模式的逻辑Action.同时method属性的值为表达式{1},表示它的值是name属性值中
                  的第一个*的值.
 
-6. `<result>`:结果配置元素.Action类处理完一个请求后会返回一个字符串,这个字符串将被用来选择一个`<result>`元素.通常一个ActionMapping会有多个`<result>`,代表各个可能不同的结果.ActionSupport中定义了几个标准的ResultToken,这也就是为什么继承了ActionSupport的Action类就可以直接在处理方法中直接使用'return SUCCESS'的原因.如下所示:
+6. `<result>`:结果配置元素.Action类处理完一个请求后会返回一个字符串,这个字符串将被用来选择一个`<result>`元素.
 
-          String SUCCESS="success";
+          name：可选属性，指定逻辑视图的名称，默认值为success
+
+          type：可选属性，指定返回的视图资源的类型，不同的类型代表不同的结果输出，默认值是dispatcher
+
+                通常一个ActionMapping会有多个`<result>`,代表各个可能不同的结果.ActionSupport中定义了几个标准的ResultToken,
+                这也就是为什么继承了ActionSupport的Action类就可以直接在处理方法中直接使用'return SUCCESS'的原因.如下所示:
+
+                String SUCCESS="success";
  
-          String NONE="none";
+                String NONE="none";
 
-          String ERROR="error";
+                String ERROR="error";
 
-          String INPUT="input";
+                String INPUT="input";
  
-          String LOGIN="login";
+                String LOGIN="login";
 
-        <result>元素有两个工作:
+         <result>元素有两个工作:
 
-       一是提供一个逻辑名,用于与Action类返回的字符串进行匹配;
+         一是提供一个逻辑名,用于与Action类返回的字符串进行匹配;
 
-       二是提供一个返回类型(ResultType).我们可以为每个包设置默认的返回类型,如果一个包继承了另外一个包,它可以选择设置自己的默认返回类型
-       或者直接使用父包的.struts-default.xml中设置的默认返回类型的方式如下:
+         二是提供一个返回类型(ResultType).我们可以为每个包设置默认的返回类型,如果一个包继承了另外一个包,它可以选择设置自己的
+            默认返回类型或者直接使用父包的.struts-default.xml中设置的默认返回类型的方式如下:
 
-       <result-types> 
+           <result-types> 
 
-            <result-type name="dispatcher" default="true" class="ogr.apache.strut2.dispatcher.ServletDispatcherResult" />
+               <result-type name="dispatcher" default="true" class="ogr.apache.strut2.dispatcher.ServletDispatcherResult" />
 
-       <result-types>
+           <result-types>
 
-       这也就是为什么extends="struts-default"后不用设置<result>元素的type属性.关于struts-default.xml中定义的result-types,
-       详见struts2 result视图渲染
+         这也就是为什么extends="struts-default"后不用设置<result>元素的type属性.关于struts-default.xml中定义的result-types,
 
-       <result>元素有name和type两个属性,都是可选,name属性默认为success.
+         动态result:即result在运行前是未知的,如一个result所跳转的页面取决于它所在Action类的运行结果或者客户端输入等,可以用
+            表达式语言(EL)来表示,这个表达式的值是动态的,取决于Action的运行状况:
 
-       动态result:即result在运行前是未知的,如一个result所跳转的页面取决于它所在Action类的运行结果或者客户端输入等,可以用表达式语言
-       (EL)来表示,这个表达式的值是动态的,取决于Action的运行状况:
+            private String nextAction;
 
-           private String nextAction;
+            public String getNextAction
 
-           public String getNextAction
+            {
 
-           {
+                return nextAction;
 
-               return nextAction;
+            }
 
-           }
+            <action name="fragment" class="FragmentAction">
 
-           <action name="fragment" class="FragmentAction">
+                  <result name="next" type="redirect-action">${nextAction}</result>
 
-                 <result name="next" type="redirect-action">${nextAction}</result>
+            </action>
 
-           </action>
+            上例result的值将是它所在Action的nextAction的属性值.
 
-           上例result的值将是它所在Action的nextAction的属性值.
-
+Struts2中预定义的ResultType（在struts2-core.jar/struts-default.xml中可以找到）
+![image](https://github.com/Zhaonana12138/Struts2Learning/blob/master/Struts2%20ResultType.png)
 
 7. `<global-results>`:映射全局结果元素,框架首先寻找嵌套在`<action>`元素中的result,没有匹配项则在全局范围内寻找.
 

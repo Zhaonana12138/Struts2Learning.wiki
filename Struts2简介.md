@@ -1,8 +1,7 @@
-Struts2是流行和成熟的基于MVC设计模式的Web应用程序框架。 Struts2不只是Struts1下一个版本，它是一个完全重写的Struts架构。
+Struts2是最早的基于MVC设计模式的轻量级Web框架，它能够合理的划分代码结构，并包含验证框架、国际化框架等多种实用工具框架。 它不只是Struts1下一个版本，它是一个完全重写的Struts架构。
 
-WebWork框架开始以Struts框架为基础，其目标是提供一个加强和改进框架Struts来使web开发的开发人员更容易。
+Struts2以WebWork为和核心，采用拦截器的机制来处理用户的请求。
 
-一段时间后，WebWork框架和Struts社区联手打造的著名的Struts2框架。
 # Struts2特点
 
 ## POJO表单和POJO动作 
@@ -45,3 +44,10 @@ WebWork框架开始以Struts框架为基础，其目标是提供一个加强和�
 
  ## 较少透明度
  - Struts应用程序中，有很多幕后比正常的基于Java的Web应用程序，这使得它很难理解的框架。
+
+# Struts2的目录结构
+
+ apps：存放官方提供的实例程序
+ docs：存放官方提供的文档
+ lib：存放核心类库及第三方插件类库
+ src：存放该版本对应的源代码
